@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import SiteHeader from "../components/SiteHeader";
 import useMovieDetails from "../hooks/useMovieDetails";
+import "./MovieDetailsPage.css";
 
 function MovieDetailsPage() {
   const { movieId } = useParams();

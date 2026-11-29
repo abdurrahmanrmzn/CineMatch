@@ -1,0 +1,136 @@
+.movie-card {
+  min-width: 0;
+}
+
+.movie-poster {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 1px solid #303035;
+  border-radius: 12px;
+  background: #19191e;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.movie-card:hover .movie-poster {
+  transform: translateY(-5px);
+  border-color: #ef233c;
+}
+
+.poster-artwork {
+  font-size: clamp(3rem, 6vw, 5rem);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5));
+}
+
+.poster-space {
+  background: radial-gradient(circle at 65% 30%, #2c6b9a, #11182f 48%, #08090e);
+}
+
+.poster-fantasy {
+  background: linear-gradient(145deg, #7a5543, #27203c 55%, #10121e);
+}
+
+.poster-action {
+  background: linear-gradient(145deg, #9d2c35, #3d1725 55%, #111018);
+}
+
+.poster-nature {
+  background: linear-gradient(145deg, #7c9d70, #264c43 55%, #101c1b);
+}
+
+.poster-mystery {
+  background: radial-gradient(circle at 50% 30%, #5d5a87, #252238 45%, #0b0b12);
+}
+
+.movie-rating {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  background: rgba(8, 8, 10, 0.75);
+  color: #ffd166;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.movie-card-info {
+  padding: 12px 2px 0;
+}
+
+.movie-card-info h3 {
+  overflow: hidden;
+  margin: 0 0 6px;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.movie-card-info p {
+  margin: 0;
+  color: #a6a6ad;
+  font-size: 0.9rem;
+}
+
+.movie-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster-fallback {
+  padding: 12px;
+  color: #a6a6ad;
+  text-align: center;
+}
+
+.movie-skeleton {
+  min-width: 0;
+}
+
+.skeleton-poster,
+.skeleton-line {
+  background: linear-gradient(
+    100deg,
+    #19191e 25%,
+    #29292f 45%,
+    #19191e 65%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-poster {
+  aspect-ratio: 2 / 3;
+  border: 1px solid #303035;
+  border-radius: 12px;
+}
+
+.skeleton-line {
+  height: 14px;
+  margin-top: 12px;
+  border-radius: 6px;
+}
+
+.skeleton-line-short {
+  width: 60%;
+  height: 11px;
+  margin-top: 8px;
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-poster,
+  .skeleton-line {
+    animation: none;
+  }
+}
