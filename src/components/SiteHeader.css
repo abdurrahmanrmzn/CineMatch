@@ -1,0 +1,88 @@
+.site-header {
+  min-height: 76px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  border-bottom: 1px solid #242427;
+  background: #0b0b0d;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #ef233c;
+  border-radius: 8px;
+  color: #ef233c;
+  font-size: 1rem;
+}
+
+.brand-accent {
+  color: #ef233c;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.main-nav a {
+  padding: 8px 0;
+  color: #b9b9bf;
+  font-size: 0.95rem;
+  transition: color 180ms ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: #fff;
+}
+
+.main-nav a.active {
+  border-bottom: 2px solid #ef233c;
+}
+
+.login-button {
+  padding: 10px 20px;
+  border: 1px solid #ef233c;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+}
+
+.login-button:hover {
+  background: #ef233c;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    min-height: 68px;
+    padding: 0 5%;
+    gap: 16px;
+  }
+
+  .brand {
+    font-size: 1.2rem;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .login-button {
+    padding: 8px 15px;
+  }
+}

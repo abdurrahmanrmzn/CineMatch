@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { useState } from "react";
 import SiteHeader from "../components/SiteHeader";
 import useMovieDetails from "../hooks/useMovieDetails";
+import "./BookingPage.css";
 
 function BookingPage() {
   const { movieId } = useParams();
@@ -13,7 +14,6 @@ function BookingPage() {
 
   const [groupSize, setGroupSize] = useState("2");
   const [seatPreference, setSeatPreference] = useState("best-view");
-  const [seatSuggestion, setSeatSuggestion] = useState([]);
   const [finderMessage, setFinderMessage] = useState("");
 
   const seatRows = ["A", "B", "C", "D", "E"];
@@ -95,7 +95,6 @@ function BookingPage() {
     });
 
     if (availableGroups.length === 0) {
-      setSeatSuggestion([]);
       setFinderMessage(
         "No suitable adjacent seats are available for that group size and session."
       );
@@ -106,7 +105,6 @@ function BookingPage() {
 
     const bestGroup = availableGroups[0];
 
-    setSeatSuggestion(bestGroup.seats);
     setSelectedSeats(bestGroup.seats);
     setFinderMessage(
       `Suggested ${bestGroup.seats.length} adjacent seats: ${bestGroup.seats.join(", ")}`
@@ -228,7 +226,6 @@ function BookingPage() {
                     onClick={() => {
                       setSelectedShowtime(showtime);
                       setSelectedSeats([]);
-                      setSeatSuggestion([]);
                       setFinderMessage("");
                       setBookingConfirmed(false);
                     }}
@@ -369,7 +366,6 @@ function BookingPage() {
                           value={groupSize}
                           onChange={(event) => {
                             setGroupSize(event.target.value);
-                            setSeatSuggestion([]);
                             setFinderMessage("");
                           }}
                         >
@@ -386,7 +382,6 @@ function BookingPage() {
                           value={seatPreference}
                           onChange={(event) => {
                             setSeatPreference(event.target.value);
-                            setSeatSuggestion([]);
                             setFinderMessage("");
                           }}
                         >
