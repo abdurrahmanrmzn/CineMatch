@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useState } from "react";
 import SiteHeader from "../components/SiteHeader";
 import useMovieDetails from "../hooks/useMovieDetails";
@@ -11,6 +11,8 @@ function BookingPage() {
   const [selectedShowtime, setSelectedShowtime] = useState("");
   const [selectedSeats, setSelectedSeats] = useState([]);
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
+  const [bookingError, setBookingError] = useState("");
+  const [bookingReference, setBookingReference] = useState("");
 
   const [savedBookings, setSavedBookings] = useState(() => {
     try {
@@ -41,8 +43,13 @@ function BookingPage() {
   const mockOccupiedSeats = occupiedSeatsByShowtime[selectedShowtime] || [];
 
   const previouslyBookedSeats = savedBookings
-    .filter((booking) => booking.showtime === selectedShowtime)
-    .flatMap((booking) => booking.seats);
+  .filter(
+    (booking) =>
+      booking.movieId === movieId &&
+      booking.showtime === selectedShowtime
+  )
+  .flatMap((booking) => booking.seats);
+
 
   const occupiedSeats = [
     ...new Set([...mockOccupiedSeats, ...previouslyBookedSeats]),
@@ -133,6 +140,7 @@ function BookingPage() {
 
   const toggleSeat = (seatId) => {
     setBookingConfirmed(false);
+    setBookingError("");
 
     setSelectedSeats((currentSeats) =>
       currentSeats.includes(seatId)
@@ -146,29 +154,55 @@ function BookingPage() {
   }, 0);
 
   const handleConfirmBooking = () => {
-    const booking = {
-      id: `${Date.now()}`,
-      movieId,
-      movieTitle: movie.title,
-      showtime: selectedShowtime,
-      seats: [...selectedSeats],
-      totalPrice,
-      createdAt: new Date().toISOString(),
-    };
+  if (!selectedShowtime) {
+    setBookingError("Please choose a showtime.");
+    return;
+  }
 
-    const savedBookings = JSON.parse(
-      localStorage.getItem("cinematchBookings") || "[]"
+  if (selectedSeats.length === 0) {
+    setBookingError("Please select at least one seat to continue.");
+    return;
+  }
+
+  const unavailableSeats = selectedSeats.filter((seatId) =>
+    occupiedSeats.includes(seatId)
+  );
+
+  if (unavailableSeats.length > 0) {
+    setBookingError(
+      `These seats are no longer available: ${unavailableSeats.join(", ")}. Please choose different seats.`
     );
-
-    localStorage.setItem(
-      "cinematchBookings",
-      JSON.stringify([...savedBookings, booking])
+    setSelectedSeats((currentSeats) =>
+      currentSeats.filter((seatId) => !unavailableSeats.includes(seatId))
     );
+    return;
+  }
 
-    setSavedBookings((currentBookings) => [...currentBookings, booking]);
+  setBookingError("");
 
-    setBookingConfirmed(true);
+  const booking = {
+    id: `${Date.now()}`,
+    movieId,
+    movieTitle: movie.title,
+    showtime: selectedShowtime,
+    seats: [...selectedSeats],
+    totalPrice,
+    createdAt: new Date().toISOString(),
   };
+
+  const storedBookings = JSON.parse(
+    localStorage.getItem("cinematchBookings") || "[]"
+  );
+
+  localStorage.setItem(
+    "cinematchBookings",
+    JSON.stringify([...storedBookings, booking])
+  );
+
+  setSavedBookings((currentBookings) => [...currentBookings, booking]);
+  setBookingReference(booking.id);
+  setBookingConfirmed(true);
+};
 
   const showtimes = ["10:30 AM", "2:30 PM", "6:30 PM"];
 
@@ -273,6 +307,7 @@ function BookingPage() {
                       setSelectedSeats([]);
                       setFinderMessage("");
                       setBookingConfirmed(false);
+                      setBookingError("");
                     }}
                   >
                     <span>{showtime}</span>
@@ -475,6 +510,11 @@ function BookingPage() {
                   </div>
 
                   <div className="booking-confirmation">
+                    {bookingError && (
+                      <p className="booking-finder-message" role="alert">
+                        {bookingError}
+                      </p>
+                    )}
                     <button
                       type="button"
                       className="booking-find-seats-button"
@@ -490,6 +530,9 @@ function BookingPage() {
                         role="status"
                       >
                         <h3>Demo booking confirmed</h3>
+                        <p>
+                          Booking reference: <strong>{bookingReference}</strong>
+                        </p>
                         <p>{movie.title}</p>
                         <p>Showtime: {selectedShowtime}</p>
                         <p>Seats: {selectedSeats.join(", ")}</p>
@@ -500,6 +543,9 @@ function BookingPage() {
                           This is a project demo. No real seats have been
                           reserved.
                         </p>
+                        <Link to="/my-bookings" className="booking-find-seats-button">
+                          See my bookings
+                        </Link>
                       </div>
                     )}
                   </div>

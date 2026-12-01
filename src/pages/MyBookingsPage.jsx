@@ -50,6 +50,9 @@ function MyBookingsPage() {
             {bookings.map((booking) => (
               <article className="my-booking-card" key={booking.id}>
                 <h2>{booking.movieTitle}</h2>
+                <p>
+                    Booking reference: <strong>{booking.id}</strong>
+                </p>
                 <p>Showtime: {booking.showtime}</p>
                 <p>Seats: {booking.seats.join(", ")}</p>
                 <p>Total: LKR {booking.totalPrice.toLocaleString("en-LK")}</p>

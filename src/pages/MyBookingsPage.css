@@ -61,3 +61,46 @@
     padding: 20px;
   }
 }
+
+/* Keep long references and movie titles from overflowing */
+.my-booking-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Make the reference easier to scan */
+.my-booking-card p strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Make the remove action easier to tap */
+.my-booking-card button {
+  min-height: 44px;
+}
+
+@media (max-width: 430px) {
+  .my-bookings-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .my-booking-card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .my-booking-card h2 {
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+  }
+
+  .my-booking-card p {
+    font-size: 0.9rem;
+  }
+
+  .my-booking-card button {
+    width: 100%;
+  }
+}
