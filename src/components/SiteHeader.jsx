@@ -16,6 +16,7 @@ function SiteHeader() {
           Home
         </Link>
         <Link to="/#movies">Movies</Link>
+        <Link to="/my-bookings">My Bookings</Link>
       </nav>
     </header>
   );

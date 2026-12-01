@@ -125,6 +125,29 @@ function BookingPage() {
     return total + getSeatPrice(seatId[0]);
   }, 0);
 
+  const handleConfirmBooking = () => {
+    const booking = {
+      id: `${Date.now()}`,
+      movieId,
+      movieTitle: movie.title,
+      showtime: selectedShowtime,
+      seats: [...selectedSeats],
+      totalPrice,
+      createdAt: new Date().toISOString(),
+    };
+
+    const savedBookings = JSON.parse(
+      localStorage.getItem("cinematchBookings") || "[]"
+    );
+
+    localStorage.setItem(
+      "cinematchBookings",
+      JSON.stringify([...savedBookings, booking])
+    );
+
+    setBookingConfirmed(true);
+  };
+
   const showtimes = ["10:30 AM", "2:30 PM", "6:30 PM"];
 
   if (loading) {
@@ -434,7 +457,7 @@ function BookingPage() {
                       type="button"
                       className="booking-find-seats-button"
                       disabled={selectedSeats.length === 0}
-                      onClick={() => setBookingConfirmed(true)}
+                      onClick={handleConfirmBooking}
                     >
                       Confirm demo booking
                     </button>

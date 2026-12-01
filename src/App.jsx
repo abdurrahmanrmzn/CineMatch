@@ -3,6 +3,7 @@ import { Route, Routes} from "react-router-dom";
 import BookingPage from "./pages/BookingPage";
 import MovieDetailsPage from "./pages/MovieDetailsPage";
 import HomePage from "./pages/HomePage";
+import MyBookingsPage from "./pages/MyBookingsPage";
 
 
 
@@ -17,6 +18,7 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/movies/:movieId" element={<MovieDetailsPage />} />
       <Route path="/booking/:movieId" element={<BookingPage />} />
+      <Route path="/my-bookings" element={<MyBookingsPage />} />
     </Routes>
   );
 }
