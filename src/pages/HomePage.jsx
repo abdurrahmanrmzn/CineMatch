@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import heroImage from "../assets/hero.png";
 import useNowPlayingMovies from "../hooks/useNowPlayingMovies";
@@ -55,16 +54,13 @@ function HomePage() {
               </div>
             ))}
 
-          {error && (
-            <p role="alert">Could not load movies: {error}</p>
-          )}
+          {error && <p role="alert">Could not load movies: {error}</p>}
 
           {!loading &&
             !error &&
             visibleMovies.map((movie) => (
               <MovieCard key={movie.id} movie={movie} />
-            ))
-            }
+            ))}
 
           {!loading && !error && movies.length === 0 && (
             <p>No movies found.</p>
@@ -84,4 +80,5 @@ function HomePage() {
     </main>
   );
 }
+
 export default HomePage;
