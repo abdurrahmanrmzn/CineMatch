@@ -12,6 +12,18 @@ function BookingPage() {
   const [selectedSeats, setSelectedSeats] = useState([]);
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
 
+  const [savedBookings, setSavedBookings] = useState(() => {
+    try {
+      const storedBookings = JSON.parse(
+        localStorage.getItem("cinematchBookings") || "[]"
+      );
+
+      return Array.isArray(storedBookings) ? storedBookings : [];
+    } catch {
+      return [];
+    }
+  });
+
   const [groupSize, setGroupSize] = useState("2");
   const [seatPreference, setSeatPreference] = useState("best-view");
   const [finderMessage, setFinderMessage] = useState("");
@@ -26,7 +38,15 @@ function BookingPage() {
     "6:30 PM": ["A4", "B2", "C6", "D3", "E5"],
   };
 
-  const occupiedSeats = occupiedSeatsByShowtime[selectedShowtime] || [];
+  const mockOccupiedSeats = occupiedSeatsByShowtime[selectedShowtime] || [];
+
+  const previouslyBookedSeats = savedBookings
+    .filter((booking) => booking.showtime === selectedShowtime)
+    .flatMap((booking) => booking.seats);
+
+  const occupiedSeats = [
+    ...new Set([...mockOccupiedSeats, ...previouslyBookedSeats]),
+  ];
 
   const getSeatPrice = (row) => {
     if (row === "A" || row === "B") return 1200;
@@ -144,6 +164,8 @@ function BookingPage() {
       "cinematchBookings",
       JSON.stringify([...savedBookings, booking])
     );
+
+    setSavedBookings((currentBookings) => [...currentBookings, booking]);
 
     setBookingConfirmed(true);
   };
