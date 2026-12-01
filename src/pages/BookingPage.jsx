@@ -154,55 +154,98 @@ function BookingPage() {
   }, 0);
 
   const handleConfirmBooking = () => {
-  if (!selectedShowtime) {
-    setBookingError("Please choose a showtime.");
-    return;
-  }
+    if (bookingConfirmed) return;
 
-  if (selectedSeats.length === 0) {
-    setBookingError("Please select at least one seat to continue.");
-    return;
-  }
+    if (!selectedShowtime) {
+      setBookingError("Please choose a showtime.");
+      return;
+    }
 
-  const unavailableSeats = selectedSeats.filter((seatId) =>
-    occupiedSeats.includes(seatId)
-  );
+    if (selectedSeats.length === 0) {
+      setBookingError("Please select at least one seat to continue.");
+      return;
+    }
 
-  if (unavailableSeats.length > 0) {
-    setBookingError(
-      `These seats are no longer available: ${unavailableSeats.join(", ")}. Please choose different seats.`
+    // Read the latest bookings before checking seat availability.
+    let latestBookings;
+
+    try {
+      const storedBookings = JSON.parse(
+        localStorage.getItem("cinematchBookings") || "[]"
+      );
+
+      latestBookings = Array.isArray(storedBookings)
+        ? storedBookings
+        : [];
+    } catch {
+      setBookingError(
+        "Unable to access saved bookings. Please refresh and try again."
+      );
+      return;
+    }
+
+    // Check mock occupied seats and seats booked since this page loaded.
+    const latestBookedSeats = latestBookings
+      .filter(
+        (booking) =>
+          booking.movieId === movieId &&
+          booking.showtime === selectedShowtime
+      )
+      .flatMap((booking) =>
+        Array.isArray(booking.seats) ? booking.seats : []
+      );
+
+    const unavailableSeats = selectedSeats.filter(
+      (seatId) =>
+        mockOccupiedSeats.includes(seatId) ||
+        latestBookedSeats.includes(seatId)
     );
-    setSelectedSeats((currentSeats) =>
-      currentSeats.filter((seatId) => !unavailableSeats.includes(seatId))
-    );
-    return;
-  }
 
-  setBookingError("");
+    if (unavailableSeats.length > 0) {
+      setBookingError(
+        `These seats are no longer available: ${unavailableSeats.join(
+          ", "
+        )}. Please choose different seats.`
+      );
 
-  const booking = {
-    id: `${Date.now()}`,
-    movieId,
-    movieTitle: movie.title,
-    showtime: selectedShowtime,
-    seats: [...selectedSeats],
-    totalPrice,
-    createdAt: new Date().toISOString(),
+      setSelectedSeats((currentSeats) =>
+        currentSeats.filter(
+          (seatId) => !unavailableSeats.includes(seatId)
+        )
+      );
+
+      return;
+    }
+
+    const booking = {
+      id: crypto.randomUUID(),
+      movieId,
+      movieTitle: movie.title,
+      showtime: selectedShowtime,
+      seats: [...selectedSeats],
+      totalPrice,
+      createdAt: new Date().toISOString(),
+    };
+
+    const updatedBookings = [...latestBookings, booking];
+
+    try {
+      localStorage.setItem(
+        "cinematchBookings",
+        JSON.stringify(updatedBookings)
+      );
+    } catch {
+      setBookingError(
+        "Unable to save your booking. Please check your browser storage."
+      );
+      return;
+    }
+
+    setBookingError("");
+    setSavedBookings(updatedBookings);
+    setBookingReference(booking.id);
+    setBookingConfirmed(true);
   };
-
-  const storedBookings = JSON.parse(
-    localStorage.getItem("cinematchBookings") || "[]"
-  );
-
-  localStorage.setItem(
-    "cinematchBookings",
-    JSON.stringify([...storedBookings, booking])
-  );
-
-  setSavedBookings((currentBookings) => [...currentBookings, booking]);
-  setBookingReference(booking.id);
-  setBookingConfirmed(true);
-};
 
   const showtimes = ["10:30 AM", "2:30 PM", "6:30 PM"];
 
@@ -518,7 +561,7 @@ function BookingPage() {
                     <button
                       type="button"
                       className="booking-find-seats-button"
-                      disabled={selectedSeats.length === 0}
+                      disabled={selectedSeats.length === 0 || bookingConfirmed}
                       onClick={handleConfirmBooking}
                     >
                       Confirm demo booking

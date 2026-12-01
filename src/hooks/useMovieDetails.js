@@ -4,9 +4,15 @@ function useMovieDetails(movieId) {
   const [movie, setMovie] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
-    if (!movieId) return;
+    if (!movieId) {
+      setMovie(null);
+      setError("Movie not found.");
+      setLoading(false);
+      return;
+    }
 
     const controller = new AbortController();
 
@@ -47,9 +53,13 @@ function useMovieDetails(movieId) {
     fetchMovieDetails();
 
     return () => controller.abort();
-  }, [movieId]);
+  }, [movieId, retryCount]);
 
-  return { movie, loading, error };
+  function retry() {
+    setRetryCount((current) => current + 1);
+  }
+
+  return { movie, loading, error, retry };
 }
 
 export default useMovieDetails;

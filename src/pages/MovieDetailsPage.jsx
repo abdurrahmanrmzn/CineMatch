@@ -5,7 +5,7 @@ import "./MovieDetailsPage.css";
 
 function MovieDetailsPage() {
   const { movieId } = useParams();
-  const { movie, loading, error } = useMovieDetails(movieId);
+  const { movie, loading, error, retry } = useMovieDetails(movieId);
 
   if (loading) {
     return (
@@ -20,9 +20,17 @@ function MovieDetailsPage() {
     return (
       <main className="home-page">
         <SiteHeader />
-        <p className="details-message" role="alert">
-          Could not load movie details: {error}
-        </p>
+        <div className="details-message" role="alert">
+          <p>We couldn’t load this movie’s details.</p>
+          <p>Please check your connection and try again.</p>
+          <button
+            className="primary-button"
+            type="button"
+            onClick={retry}
+          >
+            Retry
+          </button>
+        </div>
         <Link className="back-link" to="/">
           ← Back to movies
         </Link>
