@@ -181,3 +181,35 @@ button.view-all-link {
   outline: 2px solid #ff5367;
   outline-offset: 4px;
 }
+
+.movie-error {
+  grid-column: 1 / -1;
+  padding: 24px;
+  border: 1px solid #36363e;
+  border-radius: 12px;
+  background: #151519;
+  color: #c5c5c5;
+  text-align: center;
+}
+
+.movie-error p {
+  margin: 0 0 8px;
+}
+
+.movie-error button {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #ff5967;
+  color: #17171b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.movie-error button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}

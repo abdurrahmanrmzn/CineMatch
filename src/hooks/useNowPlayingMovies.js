@@ -26,6 +26,7 @@ export default function useNowPlayingMovies() {
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -33,6 +34,8 @@ export default function useNowPlayingMovies() {
 
     async function fetchMovies() {
       try {
+        setLoading(true);
+        setError("");
         const response = await fetch(
           "https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1",
           {
@@ -79,7 +82,12 @@ export default function useNowPlayingMovies() {
       isActive = false;
       controller.abort();
     };
-  }, []);
+ }, [retryCount]);
 
-  return { movies, loading, error };
+  return {
+    movies,
+    loading,
+    error,
+    retry: () => setRetryCount((current) => current + 1),
+  };
 }

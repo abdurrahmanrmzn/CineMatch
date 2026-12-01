@@ -5,7 +5,7 @@ import SiteHeader from "../components/SiteHeader";
 import MovieCard from "../components/MovieCard";
 
 function HomePage() {
-  const { movies, loading, error } = useNowPlayingMovies();
+  const { movies, loading, error , retry} = useNowPlayingMovies();
   const [showAllMovies, setShowAllMovies] = useState(false);
   const visibleMovies = showAllMovies ? movies : movies.slice(0, 5);
 
@@ -54,7 +54,15 @@ function HomePage() {
               </div>
             ))}
 
-          {error && <p role="alert">Could not load movies: {error}</p>}
+          {error && (
+            <div className="movie-error" role="alert">
+              <p>We couldn’t load the movies right now.</p>
+              <p>Please check your connection and try again.</p>
+              <button type="button" onClick={retry}>
+                Retry
+              </button>
+            </div>
+          )}
 
           {!loading &&
             !error &&
