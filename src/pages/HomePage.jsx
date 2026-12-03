@@ -1,10 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import heroImage from "../assets/hero.png";
 import useNowPlayingMovies from "../hooks/useNowPlayingMovies";
 import SiteHeader from "../components/SiteHeader";
 import MovieCard from "../components/MovieCard";
 
 function HomePage() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.pathname === "/" && location.hash === "#movies") {
+      document.getElementById("movies")?.scrollIntoView({
+        behavior: "smooth",
+      });
+    }
+  }, [location.pathname, location.hash]);
+
   const { movies, loading, error , retry} = useNowPlayingMovies();
   const [showAllMovies, setShowAllMovies] = useState(false);
   const visibleMovies = showAllMovies ? movies : movies.slice(0, 5);
@@ -45,6 +56,11 @@ function HomePage() {
         </div>
 
         <div className="movie-grid">
+          {loading && (
+            <p role="status" aria-live="polite">
+              Loading movies, please wait.
+            </p>
+          )}
           {loading &&
             Array.from({ length: 5 }, (_, index) => (
               <div className="movie-skeleton" key={index} aria-hidden="true">

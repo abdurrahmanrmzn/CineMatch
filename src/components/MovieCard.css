@@ -134,3 +134,9 @@
     animation: none;
   }
 }
+
+.movie-card:focus-visible {
+  outline: 3px solid #ff5967;
+  outline-offset: 4px;
+  border-radius: 12px;
+}

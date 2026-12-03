@@ -67,22 +67,78 @@
   background: #ef233c;
 }
 
+.brand:focus-visible,
+.main-nav a:focus-visible,
+.login-button:focus-visible {
+  outline: 3px solid #ef233c;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #3a3a40;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
 @media (max-width: 700px) {
   .site-header {
     min-height: 68px;
     padding: 0 5%;
     gap: 16px;
+    position: relative;
   }
 
   .brand {
     font-size: 1.2rem;
   }
 
-  .main-nav {
-    display: none;
+  .mobile-menu-toggle {
+    display: inline-flex;
   }
 
-  .login-button {
-    padding: 8px 15px;
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 5%;
+    background: #0b0b0d;
+    border-bottom: 1px solid #242427;
+  }
+
+  .main-nav.mobile-open {
+    display: flex;
+  }
+
+  .main-nav a {
+    padding: 14px 0;
+    border-bottom: 1px solid #242427;
+  }
+
+  .main-nav a:last-child {
+    border-bottom: none;
+  }
+
+  .main-nav a.active {
+    border-bottom: 1px solid #ef233c;
+  }
+
+  .mobile-menu-toggle:focus-visible {
+    outline: 3px solid #ef233c;
+    outline-offset: 4px;
   }
 }

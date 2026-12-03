@@ -254,7 +254,13 @@ function BookingPage() {
       <>
         <SiteHeader />
         <main className="booking-page">
-          <p className="booking-status">Loading movie details...</p>
+          <p
+            className="booking-status"
+            role="status"
+            aria-live="polite"
+          >
+            Loading movie details...
+          </p>
         </main>
       </>
     );
@@ -265,7 +271,7 @@ function BookingPage() {
       <>
         <SiteHeader />
         <main className="booking-page">
-          <p className="booking-status">
+          <p className="booking-status" role="alert">
             We couldn’t load this movie. Please return to the movie list and
             try again.
           </p>
@@ -396,7 +402,11 @@ function BookingPage() {
                       <h2>Choose your seats</h2>
                     </div>
 
-                    <span className="booking-step">
+                   <span
+                      className="booking-step"
+                      aria-live="polite"
+                      aria-atomic="true"
+                    >
                       {selectedSeats.length} selected
                     </span>
                   </div>

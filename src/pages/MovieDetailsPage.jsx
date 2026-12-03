@@ -11,7 +11,13 @@ function MovieDetailsPage() {
     return (
       <main className="home-page">
         <SiteHeader />
-        <p className="details-message">Loading movie details…</p>
+        <p
+          className="details-message"
+          role="status"
+          aria-live="polite"
+        >
+          Loading movie details…
+        </p>
       </main>
     );
   }
@@ -71,7 +77,14 @@ function MovieDetailsPage() {
           <h1>{movie.title}</h1>
 
           <p className="details-meta">
-            ★ {movie.vote_average?.toFixed(1) ?? "N/A"}
+            <span
+              role="img"
+              aria-label={`Rating: ${
+                movie.vote_average?.toFixed(1) ?? "Not available"
+              } out of 10`}
+            >
+              ★ {movie.vote_average?.toFixed(1) ?? "N/A"}
+            </span>
             {" · "}
             {movie.release_date || "Release date unavailable"}
             {" · "}

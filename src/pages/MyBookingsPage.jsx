@@ -4,6 +4,7 @@ import "./MyBookingsPage.css"
 
 function MyBookingsPage() {
   const [bookings, setBookings] = useState([]);
+  const [removalMessage, setRemovalMessage] = useState("");
 
   useEffect(() => {
     try {
@@ -28,6 +29,7 @@ function MyBookingsPage() {
         );
 
         setBookings(updatedBookings);
+        setRemovalMessage("Booking removed successfully.");
     };
 
   return (
@@ -43,8 +45,15 @@ function MyBookingsPage() {
           </p>
         </section>
 
+        {removalMessage && (
+          <p role="status" aria-live="polite">
+            {removalMessage}
+          </p>
+        )}
         {bookings.length === 0 ? (
-          <p className="booking-status">You haven’t saved any demo bookings yet.</p>
+          <p className="booking-status" role="status">
+            You haven’t saved any demo bookings yet.
+          </p>
         ) : (
           <section className="my-bookings-list">
             {bookings.map((booking) => (
@@ -63,12 +72,13 @@ function MyBookingsPage() {
                 <p className="booking-demo-note">
                   Demo only — no real seats have been reserved.
                 </p>
-                                <button
-                  type="button"
-                  onClick={() => handleRemoveBooking(booking.id)}
-                >
-                  Remove booking
-                </button>
+                 <button
+                    type="button"
+                    aria-label={`Remove booking for ${booking.movieTitle}`}
+                    onClick={() => handleRemoveBooking(booking.id)}
+                  >
+                    Remove booking
+                  </button>
               </article>
             ))}
           </section>

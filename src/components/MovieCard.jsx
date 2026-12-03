@@ -15,7 +15,12 @@ function MovieCard({ movie }) {
           <span className="poster-fallback">Poster unavailable</span>
         )}
 
-        <span className="movie-rating">★ {movie.rating}</span>
+        <span
+          className="movie-rating"
+          aria-label={`Rating: ${movie.rating} out of 10`}
+        >
+          ★ {movie.rating}
+        </span>
       </div>
 
       <div className="movie-card-info">
