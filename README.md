@@ -10,7 +10,7 @@ The project was developed as a practical exercise in React development, API inte
 
 ### Home Page
 
-![CineMatch Home Page](public/screenshots/home.png)
+![CineMatch Home Page](public/screenshots/home.jpg)
 
 ## Features
 
