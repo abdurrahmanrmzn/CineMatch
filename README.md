@@ -6,6 +6,12 @@ CineMatch is a front-end web application that combines movie discovery with a si
 
 The project was developed as a practical exercise in React development, API integration, component-based architecture, client-side routing, and browser data persistence.
 
+## Application Preview
+
+### Home Page
+
+![CineMatch Home Page](public/screenshots/home.png)
+
 ## Features
 
 ### Movie Discovery
@@ -14,10 +20,18 @@ The project was developed as a practical exercise in React development, API inte
 - Present a curated selection of up to eight movies.
 - Navigate between movie listings and individual movie pages.
 
+### Movies
+
+![Movie Details Page](public/screenshots/movie.jpg)
+
 ### Movie Details
 - View information about a selected movie.
 - Read the movie overview and explore its details.
 - Navigate from a movie's information page to the booking experience.
+
+### Movies Details
+
+![Movie Details Page](public/screenshots/movieDetails.jpg)
 
 ### Cinema Booking
 - Select an available showtime.
@@ -26,11 +40,25 @@ The project was developed as a practical exercise in React development, API inte
 - Prevent selection of seats already occupied by existing local bookings.
 - Generate a booking confirmation with a unique reference.
 
+### Booking Experience
+
+Select a showtime, choose seats, and review the booking details.
+
+![Booking and seat selection](public/screenshots/booking.jpg)
+
+### Booking Confirmation
+
+![Booking confirmation](public/screenshots/confirmBooking.jpg)
+
 ### Booking Management
 - View previously created bookings.
 - Review movie, showtime, seat, and price information.
 - Remove bookings from booking history.
 - Retain booking records using browser local storage.
+
+### My Bookings
+
+![My Bookings Page](public/screenshots/bookingDetails)
 
 ### User Experience
 - Responsive layouts for desktop, tablet, and mobile.
