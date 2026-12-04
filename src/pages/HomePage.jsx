@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import heroImage from "../assets/hero.png";
+import heroImage from "../assets/hero.webp";
 import useNowPlayingMovies from "../hooks/useNowPlayingMovies";
 import SiteHeader from "../components/SiteHeader";
 import MovieCard from "../components/MovieCard";

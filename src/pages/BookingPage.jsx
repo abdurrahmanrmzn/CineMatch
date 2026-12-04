@@ -389,11 +389,6 @@ function BookingPage() {
                 )}
               </div>
 
-              <p className="booking-demo-note">
-                Sample showtimes for the project demo; real cinema schedules
-                are not connected.
-              </p>
-
               {selectedShowtime && (
                 <section className="booking-seats">
                   <div className="booking-section-heading">
@@ -574,7 +569,7 @@ function BookingPage() {
                       disabled={selectedSeats.length === 0 || bookingConfirmed}
                       onClick={handleConfirmBooking}
                     >
-                      Confirm demo booking
+                      Confirm booking
                     </button>
 
                     {bookingConfirmed && (
@@ -582,7 +577,7 @@ function BookingPage() {
                         className="booking-confirmation-result"
                         role="status"
                       >
-                        <h3>Demo booking confirmed</h3>
+                        <h3>Booking confirmed</h3>
                         <p>
                           Booking reference: <strong>{bookingReference}</strong>
                         </p>
@@ -591,10 +586,6 @@ function BookingPage() {
                         <p>Seats: {selectedSeats.join(", ")}</p>
                         <p>
                           Total: LKR {totalPrice.toLocaleString("en-LK")}
-                        </p>
-                        <p>
-                          This is a project demo. No real seats have been
-                          reserved.
                         </p>
                         <Link to="/my-bookings" className="booking-find-seats-button">
                           See my bookings

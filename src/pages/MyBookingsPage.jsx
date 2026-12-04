@@ -41,7 +41,7 @@ function MyBookingsPage() {
           <p className="booking-eyebrow">YOUR CINEMATCH ACTIVITY</p>
           <h1>My Bookings</h1>
           <p className="booking-subtitle">
-            Your saved demo bookings appear here.
+            Your saved bookings appear here.
           </p>
         </section>
 
@@ -52,7 +52,7 @@ function MyBookingsPage() {
         )}
         {bookings.length === 0 ? (
           <p className="booking-status" role="status">
-            You haven’t saved any demo bookings yet.
+            You haven’t saved any bookings yet.
           </p>
         ) : (
           <section className="my-bookings-list">
@@ -68,9 +68,6 @@ function MyBookingsPage() {
                 <p>
                   Saved:{" "}
                   {new Date(booking.createdAt).toLocaleString("en-LK")}
-                </p>
-                <p className="booking-demo-note">
-                  Demo only — no real seats have been reserved.
                 </p>
                  <button
                     type="button"
