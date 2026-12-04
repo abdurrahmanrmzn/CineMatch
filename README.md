@@ -58,7 +58,7 @@ Select a showtime, choose seats, and review the booking details.
 
 ### My Bookings
 
-![My Bookings Page](public/screenshots/bookingDetails)
+![My Bookings Page](public/screenshots/bookingDetails.jpg)
 
 ### User Experience
 - Responsive layouts for desktop, tablet, and mobile.
