@@ -1,8 +1,10 @@
 # CineMatch
+
+> A React-based movie discovery and cinema booking demo.
+
 ## Live Demo
 
 [Explore CineMatch](https://cinematch-abdul-r2.vercel.app)
-**A React-based movie discovery and cinema booking demo.**
 
 CineMatch is a front-end web application that combines movie discovery with a simple cinema-style booking experience. Users can explore currently playing movies, view movie details, select showtimes, choose seats, and manage their bookings through a clean, responsive interface.
 
