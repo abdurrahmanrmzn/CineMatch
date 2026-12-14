@@ -37,12 +37,8 @@ export default function useNowPlayingMovies() {
         setLoading(true);
         setError("");
         const response = await fetch(
-          "https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1",
+          "http://localhost:5000/api/movies/now-playing",
           {
-            headers: {
-              Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
-              accept: "application/json",
-            },
             signal: controller.signal,
           }
         );

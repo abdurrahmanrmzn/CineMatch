@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 function useMovieDetails(movieId) {
@@ -23,12 +24,8 @@ function useMovieDetails(movieId) {
 
       try {
         const response = await fetch(
-          `https://api.themoviedb.org/3/movie/${movieId}?language=en-US`,
+          `http://localhost:5000/api/movies/${movieId}`,
           {
-            headers: {
-              Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
-              accept: "application/json",
-            },
             signal: controller.signal,
           }
         );
@@ -39,6 +36,7 @@ function useMovieDetails(movieId) {
 
         const data = await response.json();
         setMovie(data);
+
       } catch (err) {
         if (err.name !== "AbortError") {
           setError(err.message);
@@ -53,6 +51,7 @@ function useMovieDetails(movieId) {
     fetchMovieDetails();
 
     return () => controller.abort();
+
   }, [movieId, retryCount]);
 
   function retry() {

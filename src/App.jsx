@@ -5,13 +5,6 @@ import MovieDetailsPage from "./pages/MovieDetailsPage";
 import HomePage from "./pages/HomePage";
 import MyBookingsPage from "./pages/MyBookingsPage";
 
-
-
-
-
-
-
-
 function App() {
   return (
     <Routes>
